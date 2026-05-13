@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Foodis Recipies</string>
+
+    <string name="error_generic">Something went wrong while loading recipes.\nPlease try again.</string>
+    <string name="error_detail">We could not load this recipe right now.\nCheck your connection and try again.</string>
+    <string name="offline_title">You are offline</string>
+    <string name="offline_body">Connect to the internet to load recipes.</string>
+    <string name="empty_results">No meals found.\nTry a different search or category.</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_open_settings">Open Settings</string>
+</resources>

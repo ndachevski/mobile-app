@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 light scheme (warm, food-focused terracotta) -->
+    <color name="md_primary">#BF360C</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#FFDBCF</color>
+    <color name="md_on_primary_container">#3A0B00</color>
+
+    <color name="md_secondary">#77574E</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#FFDBCF</color>
+    <color name="md_on_secondary_container">#2C150F</color>
+
+    <color name="md_background">#FFFBFF</color>
+    <color name="md_on_background">#201A18</color>
+    <color name="md_surface">#FFFBFF</color>
+    <color name="md_on_surface">#201A18</color>
+    <color name="md_surface_variant">#F5DDD5</color>
+    <color name="md_on_surface_variant">#53433E</color>
+    <color name="md_outline">#85736E</color>
+
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+</resources>
