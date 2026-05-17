@@ -1,6 +1,34 @@
 <resources>
     <string name="app_name">Foodis Recipies</string>
 
+    <!-- Bottom navigation -->
+    <string name="nav_browse">Browse</string>
+    <string name="nav_favourites">Favourites</string>
+    <string name="nav_planner">Planner</string>
+
+    <!-- Browse -->
+    <string name="browse_title">Browse</string>
+    <string name="search_hint">Search meals by name</string>
+    <string name="action_search">Search</string>
+    <string name="categories_header">Categories</string>
+
+    <!-- Detail -->
+    <string name="detail_title">Recipe</string>
+    <string name="ingredients_header">Ingredients</string>
+    <string name="instructions_header">Instructions</string>
+    <string name="save_to_favourites">Save to Favourites</string>
+    <string name="remove_from_favourites">Remove from Favourites</string>
+    <string name="action_share">Share</string>
+    <string name="saved_to_favourites">Saved to favourites</string>
+    <string name="removed_from_favourites">Removed from favourites</string>
+
+    <!-- Favourites -->
+    <string name="favourites_title">Favourites</string>
+    <string name="favourites_empty_title">No favourite recipes yet.</string>
+    <string name="favourites_empty_body">Save recipes you like and they will appear here.</string>
+    <string name="action_remove">Remove</string>
+
+    <!-- States -->
     <string name="error_generic">Something went wrong while loading recipes.\nPlease try again.</string>
     <string name="error_detail">We could not load this recipe right now.\nCheck your connection and try again.</string>
     <string name="offline_title">You are offline</string>
@@ -8,4 +36,71 @@
     <string name="empty_results">No meals found.\nTry a different search or category.</string>
     <string name="action_retry">Retry</string>
     <string name="action_open_settings">Open Settings</string>
+
+    <!-- Share -->
+    <string name="share_chooser_title">Share recipe</string>
+    <string name="share_via">Share via</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_meal_image">Meal image</string>
+    <string name="cd_category_image">Category image</string>
+
+    <!-- Meal planner -->
+    <string name="planner_title">Meal Planner</string>
+    <string name="planner_empty_title">No meals planned yet.</string>
+    <string name="planner_empty_body">Open a recipe and tap \"Add to Plan\" to plan your week.</string>
+    <string name="add_to_plan">Add to Plan</string>
+    <string name="add_to_plan_title">Add to plan</string>
+    <string name="add_to_plan_day">Pick a day</string>
+    <string name="add_to_plan_servings">Servings</string>
+    <string name="action_add">Add</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="remove_from_plan">Remove from plan</string>
+    <string name="added_to_plan">Added to plan</string>
+    <string name="removed_from_plan">Removed from plan</string>
+
+    <!-- Day names: index 1 = Monday … 7 = Sunday -->
+    <string name="day_monday">Monday</string>
+    <string name="day_tuesday">Tuesday</string>
+    <string name="day_wednesday">Wednesday</string>
+    <string name="day_thursday">Thursday</string>
+    <string name="day_friday">Friday</string>
+    <string name="day_saturday">Saturday</string>
+    <string name="day_sunday">Sunday</string>
+
+    <!-- Plural servings line shown under each planned meal -->
+    <plurals name="servings_count">
+        <item quantity="one">%d serving</item>
+        <item quantity="other">%d servings</item>
+    </plurals>
+
+    <!-- Planner day navigator -->
+    <string name="planner_prev_day">Previous day</string>
+    <string name="planner_next_day">Next day</string>
+    <string name="planner_pick_date_title">Jump to date</string>
+    <string name="planner_empty_day">No meals planned for %1$s</string>
+    <string name="planner_empty_day_body">Tap + to add one.</string>
+
+    <!-- Detail screen: Add to Plan date picker -->
+    <string name="add_to_plan_pick_date_title">Pick a date</string>
+
+    <!-- Add-meal flow from the planner -->
+    <string name="add_meal">Add meal</string>
+    <string name="add_meal_title">Add meal to %1$s</string>
+    <string name="add_meal_search_hint">Search meals by name</string>
+    <string name="add_meal_favourites_header">Your favourites</string>
+    <string name="add_meal_results_header">Search results</string>
+    <string name="add_meal_no_favourites">You haven\'t saved any favourites yet.</string>
+    <string name="add_meal_servings_title">How many servings?</string>
+
+    <!-- Multi-date dialog: pick one or more dates + servings -->
+    <string name="add_to_plan_dates_header">Selected dates</string>
+    <string name="add_to_plan_add_date">Add date</string>
+    <string name="add_to_plan_pick_at_least_one">Pick at least one date</string>
+
+    <!-- Plural snackbar shown after saving to the planner. -->
+    <plurals name="added_to_plan_count">
+        <item quantity="one">Added to plan</item>
+        <item quantity="other">Added to %d dates</item>
+    </plurals>
 </resources>
