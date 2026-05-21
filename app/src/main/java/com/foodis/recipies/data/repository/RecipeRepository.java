@@ -3,15 +3,20 @@ package com.foodis.recipies.data.repository;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
+import androidx.lifecycle.LiveData;
 
 import com.foodis.recipies.data.api.MealApiService;
 import com.foodis.recipies.data.api.RetrofitClient;
+import com.foodis.recipies.data.db.AppDatabase;
+import com.foodis.recipies.data.db.FavoriteRecipeDao;
+import com.foodis.recipies.data.db.FavoriteRecipeEntity;
 import com.foodis.recipies.data.model.CategoriesResponse;
 import com.foodis.recipies.data.model.CategoryDto;
 import com.foodis.recipies.data.model.MealDetailsDto;
 import com.foodis.recipies.data.model.MealDetailsResponse;
 import com.foodis.recipies.data.model.MealDto;
 import com.foodis.recipies.data.model.MealsResponse;
+import com.foodis.recipies.utils.AppExecutors;
 
 import java.util.Collections;
 import java.util.List;
@@ -23,9 +28,13 @@ import retrofit2.Response;
 public class RecipeRepository {
 
     private final MealApiService api;
+    private final FavoriteRecipeDao favoriteDao;
+    private final AppExecutors executors;
 
     public RecipeRepository(Context context) {
         this.api = RetrofitClient.getApiService();
+        this.favoriteDao = AppDatabase.getInstance(context).favoriteRecipeDao();
+        this.executors = AppExecutors.getInstance();
     }
 
     public void getCategories(final RepositoryCallback<List<CategoryDto>> callback) {
@@ -97,5 +106,30 @@ public class RecipeRepository {
                 callback.onError("network");
             }
         });
+    }
+
+    // favourites
+
+    public LiveData<List<FavoriteRecipeEntity>> getFavorites() {
+        return favoriteDao.getAllFavorites();
+    }
+
+    public void insertFavorite(final FavoriteRecipeEntity recipe) {
+        executors.diskIO().execute(() -> favoriteDao.insert(recipe));
+    }
+
+    public void deleteFavoriteById(final String mealId) {
+        executors.diskIO().execute(() -> favoriteDao.deleteById(mealId));
+    }
+
+    public void isFavorite(final String mealId, final RepositoryCallback<Boolean> callback) {
+        executors.diskIO().execute(() -> {
+            final boolean exists = favoriteDao.countById(mealId) > 0;
+            executors.mainThread(() -> callback.onSuccess(exists));
+        });
+    }
+
+    public static FavoriteRecipeEntity toFavorite(MealDetailsDto meal) {
+        return new FavoriteRecipeEntity(meal.getIdMeal(), meal.getStrMeal(), meal.getStrMealThumb());
     }
 }

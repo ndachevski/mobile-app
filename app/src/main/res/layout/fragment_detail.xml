@@ -109,11 +109,20 @@
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_favourite"
+                        style="@style/Widget.Material3.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/save_to_favourites"
+                        app:icon="@drawable/ic_favourite_border" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_share"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="24dp"
+                        android:layout_marginTop="8dp"
                         android:layout_marginBottom="24dp"
                         android:text="@string/action_share"
                         app:icon="@drawable/ic_share" />

@@ -17,6 +17,7 @@ public class DetailViewModel extends AndroidViewModel {
 
     private final RecipeRepository repository;
     private final MutableLiveData<UiState<MealDetailsDto>> state = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> favorite = new MutableLiveData<>();
 
     private String mealId;
     private MealDetailsDto currentMeal;
@@ -30,12 +31,17 @@ public class DetailViewModel extends AndroidViewModel {
         return state;
     }
 
+    public LiveData<Boolean> getFavorite() {
+        return favorite;
+    }
+
     public MealDetailsDto getCurrentMeal() {
         return currentMeal;
     }
 
     public void start(String mealId) {
         this.mealId = mealId;
+        refreshFavorite();
         if (state.getValue() == null) {
             load();
         }
@@ -59,5 +65,30 @@ public class DetailViewModel extends AndroidViewModel {
                 state.setValue(UiState.error(message));
             }
         });
+    }
+
+    private void refreshFavorite() {
+        repository.isFavorite(mealId, new RepositoryCallback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean data) {
+                favorite.setValue(data);
+            }
+
+            @Override
+            public void onError(String message) {
+                favorite.setValue(false);
+            }
+        });
+    }
+
+    public void toggleFavorite() {
+        boolean isFav = favorite.getValue() != null && favorite.getValue();
+        if (isFav) {
+            repository.deleteFavoriteById(mealId);
+            favorite.setValue(false);
+        } else if (currentMeal != null) {
+            repository.insertFavorite(RecipeRepository.toFavorite(currentMeal));
+            favorite.setValue(true);
+        }
     }
 }

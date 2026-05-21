@@ -22,6 +22,7 @@ import com.foodis.recipies.utils.Constants;
 import com.foodis.recipies.utils.SettingsUtils;
 import com.foodis.recipies.utils.StateRenderer;
 import com.foodis.recipies.utils.UiState;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
@@ -62,9 +63,18 @@ public class DetailFragment extends Fragment {
         stateRenderer.setRetryListener(v -> viewModel.load());
         stateRenderer.setSettingsListener(v -> SettingsUtils.openWifiSettings(requireContext()));
 
+        binding.buttonFavourite.setOnClickListener(v -> {
+            boolean wasFavorite = Boolean.TRUE.equals(viewModel.getFavorite().getValue());
+            viewModel.toggleFavorite();
+            int msg = wasFavorite ? R.string.removed_from_favourites : R.string.saved_to_favourites;
+            Snackbar.make(binding.getRoot(), msg, Snackbar.LENGTH_SHORT).show();
+        });
+
         binding.buttonShare.setOnClickListener(v -> shareRecipe());
 
         viewModel.getState().observe(getViewLifecycleOwner(), this::render);
+        viewModel.getFavorite().observe(getViewLifecycleOwner(), this::renderFavorite);
+
         viewModel.start(mealId);
     }
 
@@ -119,6 +129,16 @@ public class DetailFragment extends Fragment {
         } else {
             chip.setVisibility(View.VISIBLE);
             chip.setText(text);
+        }
+    }
+
+    private void renderFavorite(Boolean isFavorite) {
+        if (Boolean.TRUE.equals(isFavorite)) {
+            binding.buttonFavourite.setText(R.string.remove_from_favourites);
+            binding.buttonFavourite.setIconResource(R.drawable.ic_favourite);
+        } else {
+            binding.buttonFavourite.setText(R.string.save_to_favourites);
+            binding.buttonFavourite.setIconResource(R.drawable.ic_favourite_border);
         }
     }
 
