@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Recipe Detail screen.
+
+  Vertical stack from top:
+    - AppBar with back arrow.
+    - Hero image (220dp).
+    - Padded content: meal name, chips (category/area), ingredients,
+      instructions.
+    - Three full-width action buttons stacked at the bottom of the
+      scroll content:
+         1. Save / Remove favourite (filled — primary action).
+         2. Add to Plan (tonal).
+         3. Share (tonal).
+
+  Previously the favourite action was a floating ExtendedFAB anchored
+  bottom-right. It's now an inline button at the bottom of the scroll,
+  which lines up more naturally with the other two action buttons and
+  matches "save to favourites at the bottom of the screen".
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -108,6 +127,9 @@
                         android:lineSpacingMultiplier="1.2"
                         android:textAppearance="?attr/textAppearanceBodyMedium" />
 
+                    <!-- Primary action: save / remove favourite. Filled style
+                         signals it's the most prominent action. The icon
+                         + text flip when the recipe is already favourited. -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_favourite"
                         style="@style/Widget.Material3.Button"
@@ -116,6 +138,17 @@
                         android:layout_marginTop="24dp"
                         android:text="@string/save_to_favourites"
                         app:icon="@drawable/ic_favourite_border" />
+
+                    <!-- Secondary actions. Tonal style — visibly subordinate
+                         to the filled favourite button above. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/button_add_to_plan"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/add_to_plan"
+                        app:icon="@drawable/ic_planner" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_share"
